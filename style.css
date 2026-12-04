@@ -1,17 +1,15 @@
 :root {
-  --pk: #d9728c;
-  --pk2: #db6f80;
-  --pill: #f9d9da;
-  --bg: #fdfaf8;
-  --ink: #2b2022;
-  --mute: #9a8a8c;
-  --line: #f0c8cd;
-  --script: "Great Vibes", "Brush Script MT", cursive;
+  --paper: #f3f0e9;
+  --paper-deep: #e9e1d4;
+  --ink: #514638;
+  --brown: #76634c;
+  --brown-dark: #574735;
+  --gold: #a88c5e;
+  --muted: #968b7c;
+  --line: #d8cbbb;
   --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "Montserrat", system-ui, sans-serif;
-  /* Họa tiết dập nổi trên phong bì */
-  --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cdefs%3E%3Cpath id='p' d='M60 8c10 14 10 26 0 40-10-14-10-26 0-40zM60 72c10 14 10 26 0 40-10-14-10-26 0-40zM8 60c14-10 26-10 40 0-14 10-26 10-40 0zM72 60c14-10 26-10 40 0-14 10-26 10-40 0z'/%3E%3C/defs%3E%3Cg fill='none' stroke-width='1.6'%3E%3Cuse href='%23p' stroke='%23b97d74' stroke-opacity='.28' x='1.5' y='1.5'/%3E%3Cuse href='%23p' stroke='%23fff' stroke-opacity='.6'/%3E%3Ccircle cx='60' cy='60' r='5' stroke='%23fff' stroke-opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
-  --pat2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23e9a9b2' stroke-opacity='.45' stroke-width='1.4'%3E%3Cpath d='M60 8c10 14 10 26 0 40-10-14-10-26 0-40zM60 72c10 14 10 26 0 40-10-14-10-26 0-40zM8 60c14-10 26-10 40 0-14 10-26 10-40 0zM72 60c14-10 26-10 40 0-14 10-26 10-40 0z'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  --sans: "DM Sans", Arial, sans-serif;
+  --script: "Great Vibes", cursive;
 }
 * {
   box-sizing: border-box;
@@ -21,658 +19,1675 @@ html {
 }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font: 400 17px/1.6 var(--serif);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-body.locked {
+body.is-locked {
   overflow: hidden;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+.invitation {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: 0 0 45px #4f45351a;
+}
+.section-pad {
+  position: relative;
+  padding: 46px 28px 0 28px;
+  text-align: center;
+}
+.eyebrow {
+  font: 600 10px/1.8 var(--sans);
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.eyebrow.light {
+  color: #d8c7a9;
 }
 h1,
 h2,
 h3,
 p {
-  margin: 0;
+  margin-top: 0;
 }
-main {
-  max-width: 480px;
-  margin: 0 auto;
-  overflow-x: clip;
-  padding-bottom: env(safe-area-inset-bottom);
+h2 {
+  font: 500 43px/1.05 var(--serif);
+  color: var(--brown-dark);
+  margin: 10px 0 20px;
 }
-section {
-  padding: 44px 24px;
-  text-align: center;
-}
-:focus-visible {
-  outline: 2px solid var(--pk);
-  outline-offset: 3px;
-}
-a {
-  color: inherit;
-}
-.ic {
-  width: 1em;
-  height: 1em;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vertical-align: -0.12em;
-}
-.lbl {
-  font: 500 12px/1.8 var(--sans);
-  letter-spacing: 0.3em;
-  color: var(--pk);
-  text-transform: uppercase;
-  margin-bottom: 25px;
-}
-.sc {
-  font: 400 44px/1.2 var(--script);
-  color: var(--ink);
-}
-.sc.pk,
-.pk {
-  color: var(--pk);
-}
-.evt {
-  font: 500 34px/1.2 var(--serif);
-  letter-spacing: 0.04em;
-  margin-bottom: 10px;
-}
-.sub {
-  font: italic 400 20px/1.6 var(--serif);
-  color: var(--mute);
-}
-.hd {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--pk);
-  margin: 12px auto;
-  max-width: 260px;
-  font-size: 15px;
-}
-.hd::before,
-.hd::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-.bowbig {
-  display: block;
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 6px;
-  color: var(--pk);
-  stroke: currentColor;
-  fill: #f9d9da;
-  stroke-width: 1.1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* ===== Bìa phong bì ===== */
-.cover {
+.opening {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 100;
+  background: #eae3d8;
   display: grid;
   place-items: center;
-  cursor: pointer;
   overflow: hidden;
-  background: var(--pat), radial-gradient(circle at 50% 50%, #f7d9ce, #ebbdb0);
-  transition: opacity 0.9s ease 0.7s;
+  cursor: pointer;
+  transition:
+    opacity 0.9s ease,
+    visibility 0.9s ease;
 }
-.cover.open {
-  opacity: 0;
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #b8a587;
   pointer-events: none;
 }
-.flapw {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 54%;
-  transform-origin: top;
-  filter: drop-shadow(0 10px 12px rgba(150, 80, 70, 0.28));
-  transition: transform 1.1s cubic-bezier(0.6, 0, 0.2, 1);
-}
-.flap {
+.opening-paper {
   position: absolute;
   inset: 0;
-  background: var(--pat), linear-gradient(#fbe3da, #f2c8bc);
-  clip-path: polygon(0 0, 100% 0, 100% 40%, 50% 100%, 0 40%);
+  background: url("imgs/paper.webp") center/cover;
+  opacity: 0.38;
+  mix-blend-mode: multiply;
 }
-.cover.open .flapw {
-  transform: perspective(900px) rotateX(180deg);
+.opening-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 42px 20px;
+  max-width: 370px;
 }
-.seal {
+.opening-kicker {
+  font: 600 9px var(--sans);
+  letter-spacing: 0.35em;
+  color: var(--gold);
+}
+.opening-monogram {
+  font: 500 72px/0.95 var(--serif);
+  color: var(--brown);
+  margin: 30px 0 18px;
+}
+.opening-monogram i {
+  font: italic 28px var(--script);
+  color: var(--gold);
+}
+.opening-names {
+  font: italic 500 27px/1.3 var(--serif);
+}
+.opening-names span {
+  color: var(--gold);
+}
+.opening-date {
+  font: 500 10px var(--sans);
+  letter-spacing: 0.3em;
+  margin-top: 15px;
+  color: var(--muted);
+}
+.open-button {
+  display: block;
+  margin: 42px auto 0;
+  border: 1px solid var(--gold);
+  background: #f8f5efc9;
+  color: var(--brown);
+  padding: 12px 30px;
+  border-radius: 2px;
+  font: 500 10px var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.open-button span {
+  padding-left: 8px;
+  color: var(--gold);
+}
+.opening-hint {
   position: absolute;
-  left: 50%;
-  top: 54%;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 10px var(--sans);
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+.opening-leaf {
+  position: absolute;
+  width: 125px;
+  opacity: 0.48;
+  filter: saturate(0.7);
+}
+.opening-leaf-left {
+  left: -35px;
+  bottom: 3%;
+  transform: rotate(25deg);
+}
+.opening-leaf-right {
+  right: -40px;
+  top: 2%;
+  transform: rotate(205deg);
+}
+.opening.is-open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero {
+  min-height: 900px;
+  padding-top: 75px;
+  background: url("imgs/paper.webp") center/cover;
+}
+.hero-house {
+  position: absolute;
+  inset: auto -10% 0;
+  width: 120%;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font: italic 500 clamp(43px, 10vw, 59px)/0.98 var(--serif);
+  color: var(--brown-dark);
+  margin: 18px 0 20px;
+}
+.hero h1 span {
+  font: italic 30px var(--script);
+  color: var(--gold);
+}
+.hero-sub {
+  font: italic 17px/1.55 var(--serif);
+  color: var(--muted);
+}
+.polaroid-wrap {
+  position: relative;
+  width: min(78%, 310px);
+  aspect-ratio: 1094 / 1554;
+  margin: 38px auto 22px;
+  transform: rotate(-2deg);
+}
 
-  width: 100px;
-  height: 100px;
-
-  transform: translate(-50%, -50%);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #fff9ef;
-  border-radius: 50%;
+/* Ảnh nằm phía dưới khung */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
   overflow: hidden;
 
-  padding: 12px;
-  box-sizing: border-box;
-
-  box-shadow:
-    0 4px 12px rgba(120, 75, 55, 0.15),
-    inset 0 0 0 1px rgba(190, 155, 120, 0.25);
-
-  z-index: 2;
-  transition:
-    transform 0.7s ease,
-    opacity 0.7s ease;
+  /* Cắt ảnh theo đúng cửa sổ nghiêng của khung */
+  clip-path: polygon(7% 8.5%, 80% 5.8%, 90% 90%, 18% 90%);
 }
 
-.seal img {
+.hero-photo img {
   display: block;
-  width: 150%;
-  height: 150%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-.cover.open .seal {
-  transform: translate(-50%, -50%) scale(1.2);
-  opacity: 0;
-}
-
-@keyframes pulse {
-  50% {
-    transform: scale(1.06);
-  }
-}
-.hint {
+/* Khung nằm phía trên */
+.polaroid-frame {
   position: absolute;
-  left: 50%;
-  bottom: 11%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 30px;
-  padding: 10px 18px;
-  font: 500 13px var(--sans);
-  color: #3a2a2c;
-  box-shadow: 0 4px 14px rgba(150, 80, 70, 0.2);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 2;
+  pointer-events: none;
 }
-.hint i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #b79a6a;
+.hero-photo span {
+  padding: 20px;
 }
 
-/* ===== Hero ===== */
-.hero {
-  padding-top: 42px;
-}
-.names {
-  font-size: 48px;
-  margin: 6px 0;
-}
-.names small {
-  font-size: 0.6em;
-}
-.date {
-  margin-top: 4px;
-  color: #c4586f;
-}
-.cake {
-  display: block;
-  width: 78%;
-  max-width: 300px;
-  margin: 18px auto 14px;
-}
-.go {
-  display: block;
-  text-decoration: none;
-  color: var(--mute);
-}
-.guest-big {
-  font: italic 600 30px/1.3 var(--serif);
-  color: var(--pk);
-  margin: 6px 0 10px;
-}
-.deco {
+.hero-bottom {
   display: flex;
   justify-content: center;
-  gap: 26px;
-  font-size: 50px;
-  color: #b9a3a5;
-  margin-top: 26px;
-}
-
-/* ===== Gia đình ===== */
-.fam {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 10px;
-}
-.fam small,
-.pair small {
-  display: block;
-  font: 500 10.5px var(--sans);
-  letter-spacing: 0.2em;
-  color: var(--mute);
-  margin-top: 6px;
-}
-.fam b {
-  display: block;
-  font: 600 19px/1.4 var(--serif);
-  margin-top: 4px;
-}
-.fam em {
-  font-style: normal;
-  color: var(--mute);
-  font-size: 15px;
-}
-.pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: start;
-  column-gap: 10px;
-  width: 100%;
-}
-
-.pair > div {
-  min-width: 0;
-  text-align: center;
-}
-
-.pair .heart {
-  align-self: center;
-}
-
-.pair h4 {
-  margin: 0 0 4px;
-  line-height: 1.2;
-}
-
-.pair h3 {
-  margin: 0;
-  line-height: 1.2;
-}
-.pair span {
-  display: block;
-  font: italic 600 21px/1.2 var(--serif);
-  color: var(--pk);
-}
-.pair i {
-  color: var(--pk);
-  font-style: normal;
-}
-
-/* ===== Đếm ngược ===== */
-.cd {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 26px;
-}
-.cd > div {
-  border-left: 1px solid var(--line);
-  font: 500 10px var(--sans);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--mute);
-}
-.cd > div:first-child {
-  border: 0;
-}
-.cd b {
-  display: block;
-  font: 500 34px/1.3 var(--serif);
-  color: var(--pk);
-  letter-spacing: 0;
-}
-
-/* ===== Câu chuyện ===== */
-.story {
-  position: relative;
-  margin: 30px 0 0;
-  padding-left: 26px;
-  text-align: left;
-}
-.story::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 6px;
-  bottom: 0;
-  width: 1px;
-  background: var(--line);
-}
-.st {
-  display: grid;
-  grid-template-columns: 1fr 64px;
-  gap: 12px;
   align-items: center;
-  position: relative;
-  margin-bottom: 34px;
+  gap: 15px;
+  color: var(--brown);
+  font: 500 20px var(--serif);
+  letter-spacing: 0.15em;
 }
-.st::before {
-  content: "♥";
+.hero-bottom i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.scroll-cue {
+  display: block;
+  margin-top: 40px;
+  text-decoration: none;
+  font: 600 8px var(--sans);
+  letter-spacing: 0.25em;
+  color: var(--muted);
+}
+.scroll-cue b {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.hero-leaf {
   position: absolute;
-  left: -26px;
-  top: 0;
-  color: var(--pk);
+  width: 75px;
+  opacity: 0.65;
+}
+.hero-leaf-a {
+  left: -27px;
+  top: 42%;
+  transform: rotate(-15deg);
+}
+.hero-leaf-b {
+  right: -30px;
+  top: 57%;
+  transform: scaleX(-1) rotate(-25deg);
+}
+.letter {
+  background: #f8f6f0 url("imgs/paper.webp") center/cover;
+}
+.letter h2 {
+  font: 400 58px var(--script);
+  color: var(--brown);
+  margin-bottom: 0px;
+}
+.ornament {
+  color: var(--gold);
+  letter-spacing: 0.5em;
   font-size: 13px;
+  margin: 22px 0;
 }
-.st small {
-  font: 500 12px var(--sans);
-  color: var(--pk);
-  letter-spacing: 0.1em;
+.ornament span {
+  font-size: 18px;
 }
-.st h3 {
-  font: 400 30px/1.2 var(--script);
+.letter-text {
+  font: 400 20px/1.65 var(--serif);
+  color: var(--brown);
+  margin-bottom: 0;
 }
-.st p {
-  font: italic 15px/1.55 var(--serif);
-  color: var(--mute);
-  margin-top: 6px;
+.letter-text strong {
+  font-weight: 600;
 }
-.st .ic {
-  font-size: 54px;
-  color: #b9a3a5;
+.script-note {
+  font: italic 19px/1.5 var(--serif);
+  color: var(--muted);
+  margin: 28px 0 0;
 }
-
-/* ===== Chương trình ===== */
-.tl {
-  position: relative;
-  margin-top: 30px;
-}
-.tl::before {
-  content: "";
+.corner-leaf {
   position: absolute;
-  left: 50%;
-  top: 10px;
-  bottom: 10px;
-  width: 1px;
-  background: var(--line);
+  width: 105px;
+  right: -28px;
+  top: 0;
+  opacity: 0.45;
+  transform: rotate(25deg);
 }
-.row {
+.families {
+  background: #eee8dc url("imgs/paper.webp") center/cover;
+}
+.family-grid {
   display: grid;
   grid-template-columns: 1fr 24px 1fr;
   align-items: center;
-  gap: 6px;
-  padding: 15px 0;
-  text-align: left;
+  gap: 4px;
+  margin: 34px 0 38px;
 }
-.row .n {
-  justify-self: center;
-  background: var(--bg);
-  color: var(--pk);
+.family-label {
+  font: 600 9px var(--sans);
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+.family-caption {
+  font: 500 9px var(--sans);
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin: 14px 0 7px;
+}
+.family-card h3 {
+  font: 500 19px/1.25 var(--serif);
+  color: var(--brown-dark);
+  margin: 0 0 8px;
+}
+.family-address {
+  font: italic 13px var(--serif);
+  color: var(--muted);
+  margin: 0;
+}
+.family-divider {
+  font: italic 23px var(--script);
+  color: var(--gold);
+}
+.family-announcement {
+  font: italic 17px var(--serif);
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.couple-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.couple-row div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.couple-row span {
+  font: 600 9px var(--sans);
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.couple-row strong {
+  font: italic 600 23px/1.05 var(--serif);
+  color: #8c7150;
+}
+.couple-row i {
   font-style: normal;
-  font-size: 12px;
-  line-height: 1;
-  padding: 3px 0;
+  color: var(--gold);
+  font-size: 18px;
+  align-self: center;
+  margin-top: 19px;
 }
-.row .t b {
-  display: inline-block;
-  background: var(--pill);
-  color: #c4586f;
-  font: 500 12px var(--sans);
-  padding: 4px 12px;
-  border-radius: 20px;
+.family-flower {
+  width: 110px;
+  opacity: 0.4;
+  transform: rotate(65deg);
+  margin: 36px auto -55px;
 }
-.row .t span {
-  display: block;
-  font: 500 12.5px var(--sans);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-top: 7px;
-  line-height: 1.4;
+.calendar-section {
+  background: var(--brown-dark);
+  color: #f6f0e6;
+  padding-top: 75px;
+  padding-bottom: 70px;
 }
-.row .t em {
-  display: block;
-  font-size: 14px;
-  color: var(--mute);
+.calendar-section h2 {
+  color: #f5eee2;
 }
-.row .g {
-  font-size: 46px;
-  color: #a8969a;
-  text-align: center;
+.calendar-intro {
+  font: 600 9px var(--sans);
+  letter-spacing: 0.25em;
+  color: #cdbb9e;
+  margin: 25px 0 12px;
 }
-
-/* ===== Mừng cưới ===== */
-.acc {
-  width: 100%;
+.calendar-panel {
+  max-width: 340px;
+  margin: auto;
+  padding: 24px 22px 18px;
+  background: #eee8dc;
+  color: var(--brown-dark);
+  box-shadow: 0 14px 32px #20190f26;
+}
+.calendar-month {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--pk2);
-  color: #fff;
-  border: 0;
-  border-radius: 14px;
-  padding: 20px 22px;
-  font: 500 18px var(--serif);
-  cursor: pointer;
+  border-bottom: 1px solid #d3c6b3;
+  padding-bottom: 13px;
+  margin-bottom: 13px;
+  font: 600 10px var(--sans);
+  letter-spacing: 0.18em;
 }
-.acc span {
-  transition: transform 0.3s;
+.calendar-month b {
+  font: italic 20px var(--serif);
+  letter-spacing: 0;
 }
-.acc[aria-expanded="true"] span {
-  transform: rotate(180deg);
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px 3px;
+  align-items: center;
 }
-.accp {
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(180, 100, 110, 0.12);
-  padding: 20px;
-  margin-top: 10px;
+.calendar-grid > * {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 29px;
+  font: 500 12px var(--sans);
+  color: #766a5a;
 }
-.accp[hidden] {
-  display: none;
+.calendar-grid > span:nth-child(-n + 7) {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: #a18f77;
 }
-.accp img {
-  display: block;
-  width: 100%;
-  max-width: 230px;
-  margin: 0 auto 10px;
+.calendar-grid .empty {
+  visibility: hidden;
 }
-
-/* ===== Sự kiện ===== */
-.ev {
-  background: var(--pat2), #fbebe9;
+.calendar-grid .wedding-day {
+  background: var(--brown);
+  color: white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  margin: auto;
 }
-.card {
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(180, 100, 110, 0.14);
-  padding: 24px 20px;
-  text-align: center;
+.wedding-day em {
+  position: absolute;
+  top: -9px;
+  right: -6px;
+  color: #ad8e5d;
+  font: normal 12px var(--serif);
 }
-.vn {
-  font: 500 22px/1.3 var(--serif);
-  margin: 10px 0 4px;
+.calendar-foot {
+  border-top: 1px solid #d3c6b3;
+  margin-top: 15px;
+  padding-top: 13px;
+  display: flex;
+  justify-content: space-between;
+  font: 600 9px var(--sans);
+  letter-spacing: 0.15em;
 }
-.vn .ic {
-  color: var(--pk);
+.calendar-foot b {
+  font: italic 17px var(--serif);
+  letter-spacing: 0.05em;
 }
-.map {
-  margin: 16px 0 4px;
-  border-radius: 10px;
-  overflow: hidden;
-  height: 170px;
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
 }
-.map iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
+.countdown > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 48px;
 }
-.bt {
-  display: block;
-  width: 100%;
-  padding: 11px;
-  border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 8px;
-  color: var(--pk);
-  font: 500 13px var(--sans);
-  text-align: center;
-  text-decoration: none;
-  margin-top: 10px;
-  cursor: pointer;
+.countdown b {
+  font: 500 31px var(--serif);
+  color: var(--brown);
+  padding-bottom: 10px;
 }
-.dash {
-  border: 1.5px dashed var(--line);
-  border-radius: 22px;
-  padding: 24px 20px;
+.countdown span {
+  font: 600 8px var(--sans);
+  letter-spacing: 0.15em;
+  color: #cdbb9e;
+}
+.countdown > i {
+  font-style: normal;
+  color: #b79e79;
+  margin-top: -12px;
+}
+.countdown-note {
+  font: italic 15px var(--serif);
+  color: var(--brown);
+  margin: 18px 0 0;
+}
+.story {
+  background: #f7f4ed url("imgs/paper.webp") center/cover;
+}
+.story-list {
+  max-width: 370px;
+  margin: 35px auto 0;
+  text-align: left;
   position: relative;
 }
-
-/* ===== Form ===== */
-.form {
-  text-align: left;
-  margin-top: 22px;
+.story-list:before {
+  content: "";
+  position: absolute;
+  left: 43px;
+  top: 10px;
+  bottom: 12px;
+  width: 1px;
+  background: #cbb99d;
 }
-.form label {
-  display: block;
-  font: 500 14px var(--sans);
-  margin: 16px 0 8px;
-}
-.form input[type="text"],
-textarea {
-  width: 100%;
-  padding: 13px 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font: 400 15px var(--sans);
-  background: #fff;
-  color: var(--ink);
-}
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-.radios {
+.story-list article {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: 68px 1fr;
+  gap: 16px;
+  position: relative;
 }
-.radios label {
-  display: flex;
-  gap: 8px;
-  align-items: center;
+.story-list article > span {
+  z-index: 1;
+  width: 68px;
+  height: 35px;
+  border: 1px solid #c5ad89;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font: italic 15px var(--serif);
+}
+.story-list h3 {
+  font: 500 24px/1.1 var(--serif);
+  color: var(--brown-dark);
+  margin: 0 0 5px;
+}
+.story-list p {
+  font: italic 15px/1.5 var(--serif);
+  color: var(--muted);
   margin: 0;
-  font-weight: 400;
+}
+.map-placeholder {
+  height: 135px;
+  background: linear-gradient(135deg, #ddd6c8, #eee9df);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--brown);
+  gap: 4px;
+}
+.map-placeholder span {
+  font: 600 9px var(--sans);
+  letter-spacing: 0.2em;
+}
+.map-placeholder small {
+  font: italic 13px var(--serif);
+  color: var(--muted);
+}
+.outline-button {
+  display: block;
+  border: 1px solid #ad9878;
+  padding: 10px;
+  margin-top: 14px;
+  text-decoration: none;
+  font: 600 9px var(--sans);
+  letter-spacing: 0.15em;
+  color: var(--brown);
+}
+.dresscode {
+  background: #f8f6f0;
+}
+.dresscode > p:not(.eyebrow) {
+  font: italic 16px var(--serif);
+  color: var(--muted);
+}
+.swatches {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px 0 13px;
+}
+.swatches span {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1px solid #b6a78f;
+  box-shadow: 0 2px 7px #3e33221a;
+}
+.dresscode-caption {
+  font: 600 8px var(--sans);
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+.timeline-section {
+  background: url("imgs/paper.webp") center / cover;
+}
+.section-description {
+  font: italic 16px var(--serif);
+  color: var(--muted);
+  margin: -6px auto 28px;
+  max-width: 300px;
+}
+.timeline {
+  max-width: 380px;
+  margin: 0 auto;
+  text-align: left;
+}
+.timeline article {
+  display: grid;
+  grid-template-columns: 58px 24px 1fr;
+  gap: 12px;
+  align-items: start;
+  min-height: 80px;
+}
+.timeline time {
+  font: italic 19px var(--serif);
+  color: var(--brown);
+}
+.timeline-dot {
+  position: relative;
+  z-index: 1;
+  color: var(--gold);
+  background: #eee8dc;
+  text-align: center;
   font-size: 13px;
 }
-.radios input {
-  accent-color: var(--pk);
+.timeline article:not(:last-child) .timeline-dot:after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  bottom: -55px;
+  left: 50%;
+  width: 1px;
+  background: #cbb99d;
+  z-index: -1;
 }
-.rose {
-  width: 100%;
-  margin-top: 20px;
-  background: var(--pk2);
-  color: #fff;
-  border: 0;
-  border-radius: 10px;
-  padding: 15px;
-  font: 500 15px var(--sans);
-  cursor: pointer;
+.timeline h3 {
+  font: 500 22px/1.1 var(--serif);
+  margin: 0 0 4px;
+  color: var(--brown-dark);
 }
-.status {
-  text-align: center;
-  color: var(--pk);
-  font: 400 14px var(--sans);
-  min-height: 1.4em;
-  margin-top: 10px;
-}
-.ct {
-  margin-top: 6px;
-}
-.ct a {
-  color: var(--pk);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-  font: 400 14px var(--sans);
-}
-footer {
-  text-align: center;
-  padding: 20px 20px 100px;
-}
-footer .bowbig {
-  width: 70px;
-  height: 70px;
+.timeline p {
+  font: italic 14px/1.4 var(--serif);
+  color: var(--muted);
+  margin: 0;
 }
 
-/* ===== Nút nhạc ===== */
-.music {
+.gallery-section {
+  background: #f7f4ed;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+}
+.gallery-placeholder {
+  aspect-ratio: 4/5;
+  background: linear-gradient(145deg, #e5dccd, #f4efe6 55%, #d1c2aa);
+  display: grid;
+  place-items: center;
+  color: #98876e;
+  font: 600 8px var(--sans);
+  letter-spacing: 0.2em;
+  border: 7px solid #fdfbf6;
+  box-shadow: 0 5px 16px #4c40251a;
+}
+.rsvp-section {
+  background: var(--brown-dark);
+  color: #f5eee2;
+}
+.rsvp-section h2 {
+  color: #f5eee2;
+}
+.rsvp-section > p:not(.eyebrow) {
+  font: italic 16px var(--serif);
+  color: #d5c9b8;
+}
+.rsvp-form {
+  max-width: 380px;
+  margin: 28px auto 0;
+  text-align: left;
+}
+.rsvp-form > label {
+  display: block;
+  font: 600 9px var(--sans);
+  letter-spacing: 0.15em;
+  color: #e0d2bc;
+  margin: 17px 0 7px;
+}
+.rsvp-form input:not([type="radio"]),
+.rsvp-form textarea {
+  width: 100%;
+  border: 1px solid #a89476;
+  background: #f5f0e7;
+  color: var(--brown-dark);
+  padding: 12px;
+  font: 14px var(--serif);
+  border-radius: 0;
+}
+.radio-row {
+  display: grid;
+  gap: 8px;
+}
+.radio-row label {
+  font: 14px var(--serif);
+  color: #eee5d8;
+}
+.radio-row input {
+  accent-color: #c2a77b;
+}
+.rsvp-form button {
+  width: 100%;
+  border: 1px solid #d1bd9c;
+  background: #e8dfd1;
+  color: var(--brown-dark);
+  padding: 13px;
+  margin-top: 20px;
+  font: 600 9px var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.form-status {
+  min-height: 20px;
+  text-align: center;
+  color: #e5d4b6;
+  font: italic 14px var(--serif);
+  margin: 12px 0 0;
+}
+.rsvp-note {
+  font: italic 12px var(--serif) !important;
+  color: #bcae99 !important;
+  margin-top: 14px;
+}
+.footer {
+  background: url("imgs/paper.webp") center / cover;
+  overflow: hidden;
+  padding-bottom: 65px;
+}
+.footer h2 {
+  font: italic 500 33px/1.1 var(--serif);
+  margin: 18px 0;
+  color: var(--brown);
+}
+.footer h2 span {
+  font: italic 25px var(--script);
+  color: var(--gold);
+}
+.footer-date {
+  font: 600 9px var(--sans);
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+.footer-heart {
+  font-size: 24px;
+  color: var(--gold);
+  margin-top: 24px;
+}
+.footer-leaf {
+  position: absolute;
+  width: 115px;
+  right: -38px;
+  bottom: -25px;
+  opacity: 0.35;
+  transform: rotate(18deg);
+}
+.music-toggle {
   position: fixed;
   right: 16px;
   bottom: calc(16px + env(safe-area-inset-bottom));
-  z-index: 70;
+  z-index: 20;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: rgba(253, 250, 248, 0.92);
-  color: #8d7b7d;
-  font-size: 20px;
-  display: grid;
-  place-items: center;
+  border: 1px solid #b9a889;
+  background: #f7f3ebed;
+  color: var(--brown);
+  font-size: 18px;
+  box-shadow: 0 4px 15px #30271920;
   cursor: pointer;
-  box-shadow: 0 3px 12px rgba(150, 80, 70, 0.18);
 }
-.music .x {
-  display: block;
+.music-toggle.is-playing {
+  animation: musicPulse 1.8s infinite;
 }
-.music.play .x {
-  display: none;
+@keyframes musicPulse {
+  50% {
+    box-shadow: 0 0 0 7px #b9a88925;
+  }
+}
+@media (min-width: 700px) {
+  body {
+    background: #ddd6ca;
+  }
+  .invitation {
+    box-shadow: 0 0 55px #463b2a20;
+  }
+  .hero {
+    min-height: 980px;
+  }
+  .section-pad {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+@media (max-width: 380px) {
+  .section-pad {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .hero {
+    min-height: 820px;
+  }
+  .family-grid {
+    grid-template-columns: 1fr 18px 1fr;
+    gap: 0;
+  }
+  .family-card h3 {
+    font-size: 17px;
+  }
+  .couple-row strong {
+    font-size: 20px;
+  }
+  .calendar-panel {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .countdown {
+    gap: 6px;
+  }
+  .countdown > div {
+    min-width: 43px;
+  }
+  .countdown b {
+    font-size: 27px;
+  }
+}
+/* WEDDING INFORMATION CARD */
+.wedding-info {
+  position: relative;
+  padding: 55px 24px 0px 24px;
+  background: #f7f3ec url("imgs/paper.webp") center / cover;
 }
 
-/* ===== Hiện dần khi cuộn ===== */
-.js .rv {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+.wedding-card {
+  position: relative;
+  max-width: 440px;
+  min-height: 900px;
+  margin: 0 auto;
+  padding: 40px 24px 55px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(rgba(239, 229, 214, 0.88), rgba(239, 229, 214, 0.88)),
+    url("imgs/paper.webp") center / cover;
+
+  border-radius: 9px;
+  box-shadow: 0 5px 18px rgba(74, 57, 35, 0.13);
+  text-align: center;
+  color: #796b58;
 }
-.js .rv.in {
-  opacity: 1;
-  transform: none;
+
+.wedding-card > h2 {
+  font: 600 19px var(--serif);
+  letter-spacing: 0.04em;
+  margin: 0 0 30px;
+  color: #75644e;
 }
-@media (max-width: 360px) {
-  .sc {
-    font-size: 38px;
+
+.parents {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.parent {
+  min-width: 0;
+  padding: 0 5px;
+}
+
+.parent + .parent {
+  border-left: 1px solid rgba(121, 107, 88, 0.3);
+}
+
+.parent span {
+  display: block;
+  font: 400 12px var(--serif);
+  margin-bottom: 7px;
+}
+
+.parent p {
+  font: 700 13px/1.5 var(--serif);
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.parent small {
+  display: block;
+  font: 400 11px/1.5 var(--serif);
+  margin-top: 7px;
+}
+
+.wedding-divider {
+  width: 65%;
+  height: 1px;
+  margin: 25px auto;
+  background: rgba(121, 107, 88, 0.25);
+}
+
+.announcement {
+  font: 400 15px/1.65 var(--serif);
+  margin: 35px 0 42px;
+  color: #796b58;
+}
+
+.person {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+}
+
+.person h3 {
+  font: 400 31px/1.2 var(--serif);
+  color: #806d55;
+  margin: 0 0 25px;
+}
+
+.person span {
+  display: block;
+  font: 400 10px var(--sans);
+  letter-spacing: 0.2em;
+  color: #9b8b75;
+}
+
+.and-symbol {
+  font: italic 38px var(--script);
+  color: #89765c;
+  margin: 24px 0;
+}
+
+.ceremony-text {
+  font: 400 14px/1.8 var(--serif);
+  margin: 34px 0 20px;
+  color: #796b58;
+}
+
+.ceremony-time {
+  font: 400 26px var(--serif);
+  margin: 20px 0 28px;
+}
+
+.wedding-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 auto;
+}
+
+.wedding-date span {
+  font: 400 12px var(--sans);
+  letter-spacing: 0.08em;
+}
+
+.wedding-date b {
+  font: 400 36px var(--serif);
+  padding: 0 18px;
+  border-left: 1px solid #c8b9a3;
+  border-right: 1px solid #c8b9a3;
+}
+
+.wedding-year {
+  font: 400 21px var(--serif);
+  margin: 20px 0;
+}
+
+.lunar-date {
+  font: 500 14px var(--serif);
+  letter-spacing: 0.15em;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+/* Botanical decorations */
+.info-leaf {
+  position: absolute;
+  width: 95px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.info-leaf-left {
+  left: -27px;
+  top: 42%;
+  transform: rotate(-20deg);
+}
+
+.info-leaf-right {
+  right: -35px;
+  bottom: 5%;
+  transform: rotate(155deg);
+}
+
+@media (max-width: 380px) {
+  .wedding-info {
+    padding: 35px 16px 45px;
   }
-  .names {
-    font-size: 40px;
+
+  .wedding-card {
+    padding: 35px 17px 45px;
+    min-height: 850px;
   }
-  .fam,
-  .pair {
-    grid-template-columns: 1fr;
+
+  .person h3 {
+    font-size: 27px;
+  }
+
+  .parent p {
+    font-size: 12px;
+  }
+
+  .info-leaf {
+    width: 78px;
   }
 }
+
+.photo-album {
+  background: url("imgs/paper.webp") center / cover;
+  padding: 45px 20px 0px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.album-container {
+  max-width: 500px;
+  margin: auto;
+}
+
+.album-subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #9a856a;
+}
+
+.album-title {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  color: #806d55;
+  margin: 10px 0 35px;
+}
+
+.album-frame {
+  position: relative;
+  width: 280px;
+  height: 340px;
+  margin: 0 auto;
+}
+
+.album-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Vị trí bên trái */
+.album-card.position-left {
+  z-index: 1;
+  transform: translateX(-105%) translateY(22px) rotate(-9deg) scale(0.88);
+}
+
+/* Vị trí chính giữa */
+.album-card.position-center {
+  z-index: 3;
+  transform: translateX(-50%) translateY(0) rotate(-2deg) scale(1);
+}
+
+/* Vị trí bên phải */
+.album-card.position-right {
+  z-index: 2;
+  transform: translateX(5%) translateY(22px) rotate(9deg) scale(0.88);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .js .rv {
-    opacity: 1;
-    transform: none;
+  .album-card {
+    transition: none;
   }
-  * {
+}
+
+.album-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 15px;
+  color: #806d55;
+}
+
+.album-controls button {
+  border: 0;
+  background: transparent;
+  font-size: 30px;
+  color: #806d55;
+  cursor: pointer;
+}
+
+.album-controls span {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* ALBUM CAROUSEL ANIMATION */
+
+.wedding-swiper {
+  width: 100%;
+  max-width: 600px;
+  padding: 35px 0 45px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.wedding-swiper .swiper-slide {
+  width: 195px;
+  height: 255px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+/* Khung ảnh: bỏ viền trắng, chỉ giữ ảnh */
+.polaroid {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  box-sizing: border-box;
+
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+
+  /* Shadow khối */
+  box-shadow:
+    0 8px 15px rgba(0, 0, 0, 0.16),
+    0 18px 35px rgba(0, 0, 0, 0.12);
+
+  overflow: hidden;
+}
+
+/* Ảnh */
+.polaroid img {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  object-fit: cover;
+  border: none;
+  border-radius: 2px;
+}
+
+@media (max-width: 480px) {
+  .wedding-swiper .swiper-slide {
+    width: 300px;
+    height: 350px;
+  }
+}
+
+.album-photo-main.slide-next {
+  animation: albumSlideNext 0.55s ease both;
+}
+
+.album-photo-main.slide-prev {
+  animation: albumSlidePrev 0.55s ease both;
+}
+
+@keyframes albumSlideNext {
+  0% {
+    opacity: 0;
+    transform: translateX(70px) rotate(9deg) scale(0.88);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-8px) rotate(-4deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) rotate(-2deg) scale(1);
+  }
+}
+
+@keyframes albumSlidePrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-70px) rotate(-9deg) scale(0.88);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(8px) rotate(4deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) rotate(-2deg) scale(1);
+  }
+}
+
+@keyframes photoFloatLeft {
+  from {
+    transform: rotate(-9deg) translateY(0);
+  }
+  to {
+    transform: rotate(-7deg) translateY(-5px);
+  }
+}
+
+@keyframes photoFloatRight {
+  from {
+    transform: rotate(9deg) translateY(-3px);
+  }
+  to {
+    transform: rotate(7deg) translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-photo-main,
+  .album-photo-left,
+  .album-photo-right {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Vùng hiển thị carousel */
+.album-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 15px 0;
+}
+
+/* Cả cụm 3 khung ảnh */
+.album-track {
+  position: relative;
+  width: 280px;
+  height: 340px;
+  margin: 0 auto;
+  transform: translateX(0);
+}
+
+/* Chuyển động cả cụm */
+.album-track.slide-next {
+  animation: trackNext 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.album-track.slide-prev {
+  animation: trackPrev 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes trackNext {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(-110%) scale(0.88);
+    opacity: 0;
+  }
+  46% {
+    transform: translateX(110%) scale(0.88);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes trackPrev {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(110%) scale(0.88);
+    opacity: 0;
+  }
+  46% {
+    transform: translateX(-110%) scale(0.88);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.wedding-swiper .swiper-wrapper {
+  transition-timing-function: ease-in-out;
+}
+
+.wedding-swiper .swiper-slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.wedding-swiper .polaroid {
+  transition: box-shadow 0.4s ease;
+  will-change: transform;
+}
+/* ==============================
+   WEDDING LOCATION
+============================== */
+
+.wedding-location {
+  position: relative;
+  width: 100%;
+  padding: 55px 20px 0px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  background: url("imgs/paper.webp") center / cover;
+  overflow: hidden;
+}
+
+.location-content {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.location-title {
+  margin: 0 0 12px;
+  color: #77695f;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.location-address {
+  max-width: 520px;
+  margin: 0 auto 20px;
+  color: #81736a;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* Google Maps */
+.location-map {
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  background: #eee8e2;
+  box-shadow: 0 12px 30px rgba(80, 60, 45, 0.12);
+}
+
+.location-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 20px;
+}
+
+/* Nút chỉ đường */
+.location-direction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  margin-top: 24px;
+  padding: 8px 18px;
+
+  color: #81736a;
+  background: transparent;
+  border: none;
+
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.location-direction:hover {
+  color: #ad8c6d;
+  transform: translateY(-2px);
+}
+
+.direction-icon {
+  font-size: 16px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .wedding-location {
+    padding: 40px 18px 0px 18px;
+  }
+
+  .location-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .location-address {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .location-map {
+    height: 300px;
+  }
+
+  .location-direction {
+    margin-top: 18px;
+  }
+}
+/* ==============================
+   GUESTBOOK - SỔ LƯU BÚT
+============================== */
+
+.guestbook-section {
+  width: 100%;
+  padding: 55px 20px 65px;
+  box-sizing: border-box;
+  background: url("imgs/paper.webp") center / cover;
+  text-align: center;
+}
+
+.guestbook-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 55px 65px 45px;
+  box-sizing: border-box;
+
+  background: rgba(255, 252, 246, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+
+  box-shadow:
+    0 5px 12px rgba(75, 60, 45, 0.1),
+    0 15px 30px rgba(75, 60, 45, 0.08);
+}
+
+.guestbook-title {
+  margin: 0 0 25px;
+  color: #75665d;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.guestbook-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+
+  color: #665950;
+  background: transparent;
+  border: 1px solid #94847a;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.guestbook-form input {
+  height: 47px;
+}
+
+.guestbook-form textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.guestbook-form input::placeholder,
+.guestbook-form textarea::placeholder {
+  color: #b2a69d;
+}
+
+.guestbook-form input:focus,
+.guestbook-form textarea:focus {
+  border-color: #806d62;
+  box-shadow: 0 0 0 3px rgba(128, 109, 98, 0.08);
+}
+
+.guestbook-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.wish-suggestion {
+  width: 40px;
+  height: 38px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(128, 109, 98, 0.08);
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.wish-suggestion:hover {
+  background: rgba(128, 109, 98, 0.16);
+  transform: translateY(-2px);
+}
+
+.guestbook-submit {
+  min-width: 150px;
+  padding: 11px 24px;
+
+  color: #fffaf5;
+  background: #806d62;
+  border: none;
+  border-radius: 30px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.guestbook-submit:hover {
+  background: #69574d;
+  transform: translateY(-2px);
+}
+
+.guestbook-status {
+  margin: 0;
+  color: #806d62;
+  font-size: 12px;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.guestbook-entries {
+  width: 100%;
+  max-width: 520px;
+  margin: 25px auto 0;
+  text-align: left;
+}
+
+.guestbook-entry {
+  margin-bottom: 12px;
+  padding: 15px 18px;
+  background: rgba(255, 252, 246, 0.75);
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(75, 60, 45, 0.06);
+}
+
+.guestbook-entry strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #75665d;
+  font-size: 14px;
+}
+
+.guestbook-entry p {
+  margin: 0;
+  color: #81736a;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .guestbook-section {
+    padding: 40px 18px 50px;
+  }
+
+  .guestbook-card {
+    padding: 38px 22px 30px;
+    border-radius: 13px;
+  }
+
+  .guestbook-title {
+    font-size: 17px;
+    margin-bottom: 22px;
+  }
+
+  .guestbook-form textarea {
+    min-height: 145px;
+  }
+
+  .guestbook-submit {
+    min-width: 145px;
+    padding: 11px 18px;
+    font-size: 12px;
+  }
+}
+.recipient-name {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #75665d;
+}
+.opening-logo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto 15px;
+}
+
+.opening-logo img {
+  display: block;
+  width: 285px;
+  max-width: 85%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Điện thoại */
+@media (max-width: 480px) {
+  .opening-logo {
+    margin: -35px auto -18px;
+  }
+
+  .opening-logo img {
+    width: 260px;
+    max-width: 82%;
+  }
+}
+/* Giữ tên cô dâu chú rể trên cùng một hàng */
+.person h3 {
+  white-space: nowrap;
+  font-size: clamp(28px, 5.5vw, 31px);
 }

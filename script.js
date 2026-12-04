@@ -1,117 +1,271 @@
-/* ====== CẤU HÌNH – CHỈNH Ở ĐÂY ====== */
-const CONFIG = {
-  partyTime: "2026-12-27T19:00:00+07:00", // giờ khai tiệc (đếm ngược)
-  endTime: "2026-12-27T21:30:00+07:00",   // giờ kết thúc (file lịch)
-  venue: "Nhà hàng tiệc cưới Bạch Kim",
-  address: "579 Âu Cơ, Tân Phú, Hồ Chí Minh",
-  defaultGuest: "Quý khách",              // hiện khi link không có tên
-  // Dán URL Google Apps Script / Formspree để nhận RSVP. Để trống = chỉ lưu tạm trên máy khách.
-  endpoint: ""
-};
-
-const $ = (s, el = document) => el.querySelector(s);
-
-/* ====== 1. TÊN KHÁCH MỜI TỪ LINK: /?to=Anh%20Vinh ====== */
-const params = new URLSearchParams(location.search);
-const guest = (params.get("to") || params.get("ten") || "").trim().slice(0, 60) || CONFIG.defaultGuest;
-document.querySelectorAll(".guest").forEach(el => (el.textContent = guest));
-if (guest !== CONFIG.defaultGuest) {
-  $("#rName").value = guest;
-  document.title = "Thiệp mời " + guest + " – Quang Minh & Phương Uyên";
+const opening = document.getElementById("opening");
+const openButton = opening.querySelector(".open-button");
+function openInvitation() {
+  opening.classList.add("is-open");
+  document.body.classList.remove("is-locked");
+  window.setTimeout(() => opening.setAttribute("aria-hidden", "true"), 900);
 }
-
-/* ====== 2. HIỆN DẦN KHI CUỘN ====== */
-const hasIO = "IntersectionObserver" in window;
-const items = hasIO ? [...document.querySelectorAll(
-  "main section > *:not(.cd):not(.tl):not(.story):not(.fam), .cd > div, .tl .row, .story .st, .fam > div, footer > *"
-)] : [];
-if (hasIO) {
-  document.documentElement.classList.add("js");
-  items.forEach(el => {
-    el.classList.add("rv");
-    const p = el.parentElement;
-    if (p.matches(".cd,.fam")) el.style.setProperty("--d", [...p.children].indexOf(el) * 0.12 + "s");
-  });
-}
-function startReveal() {
-  if (!hasIO) return;
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  items.forEach(el => io.observe(el));
-}
-
-/* ====== 3. MỞ PHONG BÌ + NHẠC ====== */
-const audio = $("#audio"), musicBtn = $("#music");
-function setMusic(on) {
-  if (on) audio.play().then(() => musicBtn.classList.add("play")).catch(() => {});
-  else { audio.pause(); musicBtn.classList.remove("play"); }
-}
-const cover = $("#cover");
-function openCover() {
-  if (cover.classList.contains("open")) return;
-  cover.classList.add("open");
-  document.body.classList.remove("locked");
-  setMusic(true);
-  setTimeout(startReveal, 900);
-  setTimeout(() => cover.remove(), 1800);
-}
-cover.addEventListener("click", openCover);
-cover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openCover(); });
-musicBtn.addEventListener("click", () => setMusic(audio.paused));
-
-/* ====== 4. ĐẾM NGƯỢC ====== */
-const target = new Date(CONFIG.partyTime).getTime();
-function tick() {
-  const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-  $("#d").textContent = Math.floor(s / 86400);
-  $("#h").textContent = Math.floor((s % 86400) / 3600);
-  $("#m").textContent = Math.floor((s % 3600) / 60);
-  $("#s").textContent = s % 60;
-}
-tick(); setInterval(tick, 1000);
-
-/* ====== 5. BẢN ĐỒ + THÊM VÀO LỊCH ====== */
-$("#mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.venue + ", " + CONFIG.address);
-$("#ics").addEventListener("click", () => {
-  const f = t => new Date(t).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
-    "DTSTART:" + f(CONFIG.partyTime), "DTEND:" + f(CONFIG.endTime),
-    "SUMMARY:Tiệc cưới Quang Minh & Phương Uyên",
-    "LOCATION:" + CONFIG.venue + ", " + CONFIG.address, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-  a.download = "tiec-cuoi.ics"; a.click();
-});
-
-/* ====== 6. MỪNG CƯỚI (accordion) ====== */
-$("#acc").addEventListener("click", e => {
-  const p = $("#accp"), open = p.hidden;
-  p.hidden = !open;
-  e.currentTarget.setAttribute("aria-expanded", open);
-});
-
-/* ====== 7. GỬI XÁC NHẬN THAM DỰ + LỜI CHÚC ====== */
-$("#rSend").addEventListener("click", async () => {
-  const msg = $("#rMsg"), name = $("#rName").value.trim();
-  if (!name) return (msg.textContent = "Vui lòng nhập họ và tên.");
-  const payload = {
-    type: "rsvp", name, guest,
-    answer: $('input[name="att"]:checked').value,
-    text: $("#rText").value.trim(),
-    at: new Date().toISOString()
-  };
-  try {
-    if (CONFIG.endpoint) {
-      // text/plain tránh preflight CORS khi dùng Google Apps Script
-      await fetch(CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
-    }
-    try {
-      const a = JSON.parse(localStorage.getItem("thiep-rsvp") || "[]");
-      a.push(payload); localStorage.setItem("thiep-rsvp", JSON.stringify(a));
-    } catch (e) {}
-    msg.textContent = "Cảm ơn " + name + "! Chúng tôi đã nhận được xác nhận.";
-  } catch (e) {
-    msg.textContent = "Chưa gửi được, vui lòng thử lại.";
+opening.addEventListener("click", openInvitation);
+opening.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openInvitation();
   }
+});
+openButton.addEventListener("click", (event) => {
+  event.stopPropagation();
+  openInvitation();
+});
+
+// Ngày cưới: 27/12/2026, 18:00 giờ Việt Nam.
+const weddingDate = new Date("2026-12-27T18:00:00+07:00").getTime();
+const countdownEls = {
+  days: document.getElementById("days"),
+  hours: document.getElementById("hours"),
+  minutes: document.getElementById("minutes"),
+  seconds: document.getElementById("seconds"),
+};
+const pad = (value) => String(value).padStart(2, "0");
+function updateCountdown() {
+  let diff = Math.max(0, weddingDate - Date.now());
+  const days = Math.floor(diff / 86400000);
+  diff %= 86400000;
+  const hours = Math.floor(diff / 3600000);
+  diff %= 3600000;
+  const minutes = Math.floor(diff / 60000);
+  diff %= 60000;
+  const seconds = Math.floor(diff / 1000);
+  countdownEls.days.textContent = pad(days);
+  countdownEls.hours.textContent = pad(hours);
+  countdownEls.minutes.textContent = pad(minutes);
+  countdownEls.seconds.textContent = pad(seconds);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// =====================================
+// SỔ LƯU BÚT - GUESTBOOK
+// =====================================
+
+const guestbookForm = document.getElementById("guestbookForm");
+const guestNameInput = document.getElementById("guestName");
+const guestMessageInput = document.getElementById("guestMessage");
+const guestbookStatus = document.getElementById("guestbookStatus");
+const guestbookEntries = document.getElementById("guestbookEntries");
+const wishSuggestion = document.getElementById("wishSuggestion");
+
+const GUESTBOOK_KEY = "minh-uyen-guestbook";
+
+// Một số lời chúc gợi ý
+const wishSuggestions = [
+  "Chúc hai bạn trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau!",
+  "Chúc Minh và Uyên có một cuộc sống hôn nhân thật viên mãn, ngập tràn tiếng cười!",
+  "Chúc hai bạn mãi giữ được tình yêu như những ngày đầu và cùng nhau xây dựng tổ ấm hạnh phúc!",
+  "Chúc mừng ngày trọng đại! Mong mọi điều tốt đẹp nhất sẽ đến với hai bạn!",
+];
+
+let suggestionIndex = 0;
+
+// Đọc danh sách lời chúc
+function getGuestbookEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(GUESTBOOK_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+// Hiển thị danh sách lời chúc
+function renderGuestbook() {
+  const entries = getGuestbookEntries();
+
+  guestbookEntries.replaceChildren();
+
+  entries
+    .slice()
+    .reverse()
+    .forEach((entry) => {
+      const item = document.createElement("div");
+      item.className = "guestbook-entry";
+
+      const name = document.createElement("strong");
+      name.textContent = entry.name;
+
+      const message = document.createElement("p");
+      message.textContent = entry.message;
+
+      item.append(name, message);
+      guestbookEntries.appendChild(item);
+    });
+}
+
+// Gợi ý lời chúc khi bấm nút cây đũa phép
+wishSuggestion.addEventListener("click", () => {
+  guestMessageInput.value = wishSuggestions[suggestionIndex];
+
+  suggestionIndex = (suggestionIndex + 1) % wishSuggestions.length;
+
+  guestMessageInput.focus();
+});
+
+// Gửi lời chúc
+guestbookForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = guestNameInput.value.trim();
+  const message = guestMessageInput.value.trim();
+
+  if (!name || !message) {
+    guestbookStatus.textContent = "Vui lòng nhập tên và lời chúc.";
+    return;
+  }
+
+  const entry = {
+    name,
+    message,
+    createdAt: new Date().toISOString(),
+  };
+
+  try {
+    const entries = getGuestbookEntries();
+
+    entries.push(entry);
+
+    localStorage.setItem(GUESTBOOK_KEY, JSON.stringify(entries));
+
+    guestbookStatus.textContent =
+      "Cảm ơn bạn đã gửi lời chúc đến Minh và Uyên!";
+
+    guestbookForm.reset();
+    renderGuestbook();
+  } catch {
+    guestbookStatus.textContent = "Không thể lưu lời chúc. Vui lòng thử lại.";
+  }
+});
+
+// Hiển thị lời chúc đã lưu khi mở trang
+renderGuestbook();
+
+// =====================================
+// CÁ NHÂN HÓA TÊN NGƯỜI NHẬN
+// =====================================
+
+function formatRecipientName(value) {
+  return value
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase("vi-VN")
+    .split(" ")
+    .map((word) => word.charAt(0).toLocaleUpperCase("vi-VN") + word.slice(1))
+    .join(" ");
+}
+
+const params = new URLSearchParams(window.location.search);
+const recipient = params.get("to");
+
+const guestGreeting = document.getElementById("guestGreeting");
+
+if (guestGreeting) {
+  const recipientName = recipient
+    ? formatRecipientName(recipient)
+    : "Quý khách";
+
+  guestGreeting.innerHTML = `<strong><span class="recipient-name">${recipientName}</span></strong>`;
+}
+
+const musicButton = document.getElementById("musicToggle");
+const audio = document.getElementById("weddingAudio");
+// Gán file nhạc của bạn vào src ở HTML hoặc tại đây khi đã có music.mp3.
+musicButton.addEventListener("click", async () => {
+  if (!audio.src) {
+    musicButton.title =
+      "Chưa có file nhạc. Thêm music.mp3 và cập nhật src trong index.html.";
+    return;
+  }
+  if (audio.paused) {
+    try {
+      await audio.play();
+      musicButton.classList.add("is-playing");
+    } catch {
+      musicButton.title = "Trình duyệt chưa cho phép phát nhạc.";
+    }
+  } else {
+    audio.pause();
+    musicButton.classList.remove("is-playing");
+  }
+});
+
+// ===============================
+// ALBUM ẢNH CƯỚI - SWIPER
+// ===============================
+
+const albumTotal = 8;
+
+const albumSwiper = new Swiper(".wedding-swiper", {
+  effect: "coverflow",
+  centeredSlides: true,
+  slidesPerView: "auto",
+  loop: true,
+
+  // Chuyển động chậm và mượt hơn
+  speed: 850,
+
+  grabCursor: true,
+  watchSlidesProgress: true,
+
+  // Giảm độ dịch chuyển giữa các ảnh
+  coverflowEffect: {
+    rotate: 0,
+    stretch: -25,
+    depth: 100,
+    modifier: 1,
+    slideShadows: false,
+  },
+
+  autoplay: false,
+
+  keyboard: {
+    enabled: true,
+    onlyInViewport: true,
+  },
+
+  // Tối ưu cập nhật vị trí slide
+  roundLengths: true,
+  observer: true,
+  observeParents: true,
+
+  on: {
+    init: function () {
+      updateAlbumCounter(this);
+    },
+
+    slideChange: function () {
+      updateAlbumCounter(this);
+    },
+  },
+});
+
+// Cập nhật số thứ tự ảnh
+function updateAlbumCounter(swiper) {
+  const counter = document.getElementById("albumCounter");
+
+  if (!counter) return;
+
+  const current = swiper.realIndex + 1;
+
+  counter.textContent = `${String(current).padStart(2, "0")} / ${String(albumTotal).padStart(2, "0")}`;
+}
+
+// Nút ảnh trước
+const albumPrev = document.getElementById("albumPrev");
+
+albumPrev.addEventListener("click", () => {
+  albumSwiper.slidePrev();
+});
+
+// Nút ảnh tiếp theo
+const albumNext = document.getElementById("albumNext");
+
+albumNext.addEventListener("click", () => {
+  albumSwiper.slideNext();
 });
