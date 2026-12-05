@@ -3,6 +3,22 @@ const openButton = opening.querySelector(".open-button");
 function openInvitation() {
   opening.classList.add("is-open");
   document.body.classList.remove("is-locked");
+
+  const audio = document.getElementById("weddingAudio");
+  const musicButton = document.getElementById("musicToggle");
+
+  if (audio && audio.paused) {
+    audio
+      .play()
+      .then(() => {
+        musicButton?.classList.add("is-playing");
+        if (musicButton) musicButton.title = "Tắt nhạc";
+      })
+      .catch((error) => {
+        console.log("Trình duyệt chưa cho phép tự phát nhạc:", error);
+      });
+  }
+
   window.setTimeout(() => opening.setAttribute("aria-hidden", "true"), 900);
 }
 opening.addEventListener("click", openInvitation);
@@ -161,7 +177,7 @@ function formatRecipientName(value) {
 }
 
 const params = new URLSearchParams(window.location.search);
-const recipient = params.get("to");
+const recipient = params.get("to") || "";
 
 const guestGreeting = document.getElementById("guestGreeting");
 
@@ -170,30 +186,48 @@ if (guestGreeting) {
     ? formatRecipientName(recipient)
     : "Quý khách";
 
-  guestGreeting.innerHTML = `<strong><span class="recipient-name">${recipientName}</span></strong>`;
+  guestGreeting.textContent = "";
+
+  const strong = document.createElement("strong");
+  const span = document.createElement("span");
+
+  span.className = "recipient-name";
+  span.textContent = recipientName;
+
+  strong.appendChild(span);
+  guestGreeting.appendChild(strong);
 }
+
+// =====================================
+// NHẠC NỀN WEBSITE
+// =====================================
 
 const musicButton = document.getElementById("musicToggle");
 const audio = document.getElementById("weddingAudio");
-// Gán file nhạc của bạn vào src ở HTML hoặc tại đây khi đã có music.mp3.
-musicButton.addEventListener("click", async () => {
-  if (!audio.src) {
-    musicButton.title =
-      "Chưa có file nhạc. Thêm music.mp3 và cập nhật src trong index.html.";
-    return;
-  }
-  if (audio.paused) {
-    try {
-      await audio.play();
-      musicButton.classList.add("is-playing");
-    } catch {
-      musicButton.title = "Trình duyệt chưa cho phép phát nhạc.";
+
+if (musicButton && audio) {
+  audio.volume = 0.6;
+
+  musicButton.addEventListener("click", async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+        musicButton.classList.add("is-playing");
+        musicButton.title = "Tắt nhạc";
+      } catch (error) {
+        console.error("Không thể phát nhạc:", error);
+      }
+    } else {
+      audio.pause();
+      musicButton.classList.remove("is-playing");
+      musicButton.title = "Bật nhạc";
     }
-  } else {
-    audio.pause();
+  });
+
+  audio.addEventListener("ended", () => {
     musicButton.classList.remove("is-playing");
-  }
-});
+  });
+}
 
 // ===============================
 // ALBUM ẢNH CƯỚI - SWIPER

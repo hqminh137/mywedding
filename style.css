@@ -772,7 +772,7 @@ h2 {
   padding-bottom: 65px;
 }
 .footer h2 {
-  font: italic 500 33px/1.1 var(--serif);
+  font: italic 500 28px/1.1 var(--serif);
   margin: 18px 0;
   color: var(--brown);
 }
@@ -1687,7 +1687,36 @@ h2 {
   }
 }
 /* Giữ tên cô dâu chú rể trên cùng một hàng */
+/* Tên cô dâu và chú rể đồng đều */
 .person h3 {
+  width: 100%;
   white-space: nowrap;
-  font-size: clamp(28px, 5.5vw, 31px);
+  text-align: center;
+  font-size: clamp(21px, 7vw, 31px) !important;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+/* Màn hình nhỏ */
+@media (max-width: 350px) {
+  .person h3 {
+    font-size: clamp(21px, 7.2vw, 25px) !important;
+    letter-spacing: -0.8px;
+  }
+
+  .wedding-card {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+.bride-title {
+  display: block;
+  margin: 12px 0 4px;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: #9b8b75;
+  text-align: left;
+  padding-left: 0;
 }

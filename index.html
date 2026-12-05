@@ -88,7 +88,7 @@
         <img class="corner-leaf" src="imgs/leaf.webp" alt="" />
         <p class="eyebrow">WITH LOVE & JOY</p>
         <h2>Thân mời</h2>
-        <p class="letter-text">
+        <p class="letter-text"></p>
         <p id="guestGreeting" style="margin-bottom: 10px">
           <strong>Quý khách</strong>
         </p>
@@ -133,7 +133,8 @@
 
           <!-- Cô dâu -->
           <div class="person">
-            <h3>Nguyễn Ngọc Phương Uyên</h3>
+            <span class="bride-title">Maria</span>
+            <h3 class="bride-name">Nguyễn Ngọc Phương Uyên</h3>
             <span>TRƯỞNG NỮ</span>
           </div>
 
@@ -298,7 +299,7 @@
         <p class="eyebrow">OUR LITTLE STORY</p>
         <h2>Chuyện chúng mình</h2>
         <div class="story-list">
-          <article>
+          <article style="padding-bottom: 30px">
             <span>2020</span>
             <div>
               <h3>Lần đầu gặp gỡ</h3>
@@ -308,7 +309,7 @@
               </p>
             </div>
           </article>
-          <article>
+          <article style="padding-bottom: 30px">
             <span>2022</span>
             <div>
               <h3>Cùng nhau trưởng thành</h3>
@@ -318,7 +319,7 @@
               </p>
             </div>
           </article>
-          <article>
+          <article style="padding-bottom: 30px">
             <span>2025</span>
             <div>
               <h3>Một lời hứa</h3>
@@ -328,7 +329,7 @@
               </p>
             </div>
           </article>
-          <article>
+          <article style="padding-bottom: 30px">
             <span>2026</span>
             <div>
               <h3>Ngày mình chung đôi</h3>
@@ -430,7 +431,7 @@
       <footer class="footer section-pad">
         <img src="imgs/leaf.webp" alt="" class="footer-leaf" />
         <p class="eyebrow">THANK YOU FOR BEING WITH US</p>
-        <h2>Quang Minh <span>&</span> Phương Uyên</h2>
+        <h2>Quang Minh <span>& </span> Phương Uyên</h2>
         <p class="footer-date">27 · 12 · 2026</p>
         <div class="footer-heart">♡</div>
       </footer>
@@ -442,7 +443,9 @@
     >
       ♫
     </button>
-    <audio id="weddingAudio" loop preload="none"></audio>
+    <audio id="weddingAudio" loop preload="none">
+      <source src="musics/nhacnen.mp3" type="audio/mpeg" />
+    </audio>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="script.js"></script>
   </body>
