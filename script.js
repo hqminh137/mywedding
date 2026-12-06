@@ -63,22 +63,22 @@ setInterval(updateCountdown, 1000);
 // SỔ LƯU BÚT - GUESTBOOK
 // =====================================
 
-const guestbookForm = document.getElementById("guestbookForm");
+// const guestbookForm = document.getElementById("guestbookForm");
 const guestNameInput = document.getElementById("guestName");
 const guestMessageInput = document.getElementById("guestMessage");
 const guestbookStatus = document.getElementById("guestbookStatus");
 const guestbookEntries = document.getElementById("guestbookEntries");
-const wishSuggestion = document.getElementById("wishSuggestion");
+// const wishSuggestion = document.getElementById("wishSuggestion");
 
 const GUESTBOOK_KEY = "minh-uyen-guestbook";
 
 // Một số lời chúc gợi ý
-const wishSuggestions = [
-  "Chúc hai bạn trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau!",
-  "Chúc Minh và Uyên có một cuộc sống hôn nhân thật viên mãn, ngập tràn tiếng cười!",
-  "Chúc hai bạn mãi giữ được tình yêu như những ngày đầu và cùng nhau xây dựng tổ ấm hạnh phúc!",
-  "Chúc mừng ngày trọng đại! Mong mọi điều tốt đẹp nhất sẽ đến với hai bạn!",
-];
+// const wishSuggestions = [
+//   "Chúc hai bạn trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau!",
+//   "Chúc Minh và Uyên có một cuộc sống hôn nhân thật viên mãn, ngập tràn tiếng cười!",
+//   "Chúc hai bạn mãi giữ được tình yêu như những ngày đầu và cùng nhau xây dựng tổ ấm hạnh phúc!",
+//   "Chúc mừng ngày trọng đại! Mong mọi điều tốt đẹp nhất sẽ đến với hai bạn!",
+// ];
 
 let suggestionIndex = 0;
 
@@ -116,51 +116,51 @@ function renderGuestbook() {
 }
 
 // Gợi ý lời chúc khi bấm nút cây đũa phép
-wishSuggestion.addEventListener("click", () => {
-  guestMessageInput.value = wishSuggestions[suggestionIndex];
+// wishSuggestion.addEventListener("click", () => {
+//   guestMessageInput.value = wishSuggestions[suggestionIndex];
 
-  suggestionIndex = (suggestionIndex + 1) % wishSuggestions.length;
+//   suggestionIndex = (suggestionIndex + 1) % wishSuggestions.length;
 
-  guestMessageInput.focus();
-});
+//   guestMessageInput.focus();
+// });
 
 // Gửi lời chúc
-guestbookForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+// guestbookForm.addEventListener("submit", (event) => {
+//   event.preventDefault();
 
-  const name = guestNameInput.value.trim();
-  const message = guestMessageInput.value.trim();
+//   const name = guestNameInput.value.trim();
+//   const message = guestMessageInput.value.trim();
 
-  if (!name || !message) {
-    guestbookStatus.textContent = "Vui lòng nhập tên và lời chúc.";
-    return;
-  }
+//   if (!name || !message) {
+//     guestbookStatus.textContent = "Vui lòng nhập tên và lời chúc.";
+//     return;
+//   }
 
-  const entry = {
-    name,
-    message,
-    createdAt: new Date().toISOString(),
-  };
+//   const entry = {
+//     name,
+//     message,
+//     createdAt: new Date().toISOString(),
+//   };
 
-  try {
-    const entries = getGuestbookEntries();
+//   try {
+//     const entries = getGuestbookEntries();
 
-    entries.push(entry);
+//     entries.push(entry);
 
-    localStorage.setItem(GUESTBOOK_KEY, JSON.stringify(entries));
+//     localStorage.setItem(GUESTBOOK_KEY, JSON.stringify(entries));
 
-    guestbookStatus.textContent =
-      "Cảm ơn bạn đã gửi lời chúc đến Minh và Uyên!";
+//     guestbookStatus.textContent =
+//       "Cảm ơn bạn đã gửi lời chúc đến Minh và Uyên!";
 
-    guestbookForm.reset();
-    renderGuestbook();
-  } catch {
-    guestbookStatus.textContent = "Không thể lưu lời chúc. Vui lòng thử lại.";
-  }
-});
+//     guestbookForm.reset();
+//     renderGuestbook();
+//   } catch {
+//     guestbookStatus.textContent = "Không thể lưu lời chúc. Vui lòng thử lại.";
+//   }
+// });
 
 // Hiển thị lời chúc đã lưu khi mở trang
-renderGuestbook();
+// renderGuestbook();
 
 // =====================================
 // CÁ NHÂN HÓA TÊN NGƯỜI NHẬN
