@@ -233,7 +233,7 @@ if (musicButton && audio) {
 // ALBUM ẢNH CƯỚI - SWIPER
 // ===============================
 
-const albumTotal = 8;
+const albumTotal = 9;
 
 const albumSwiper = new Swiper(".wedding-swiper", {
   effect: "coverflow",
